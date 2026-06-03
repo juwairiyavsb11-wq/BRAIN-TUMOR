@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brain Tumor Classification</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Brain Tumor AI Diagnostic</h1>
+        <p>CNN-BiLSTM Classification & U-Net++ Segmentation</p>
+        
+        <div class="upload-section">
+            <input type="file" id="imageUpload" accept="image/*">
+            <label for="imageUpload" class="btn">Upload MRI Scan</label>
+        </div>
+
+        <div class="preview-container">
+            <img id="imagePreview" src="#" alt="Preview" style="display:none;">
+        </div>
+
+        <button id="predictBtn" class="btn predict-btn" style="display:none;">Analyze Scan</button>
+
+        <div id="loading" class="loader" style="display:none;"></div>
+
+        <div id="result" class="result-section" style="display:none;">
+            <h2>Prediction: <span id="classResult"></span></h2>
+            <p>Confidence: <span id="confResult"></span></p>
+            
+            <div id="segContainer" style="display:none;">
+                <h3>Tumor Segmentation (Boundary Detection)</h3>
+                <img id="segImage" src="" alt="Segmentation Output">
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

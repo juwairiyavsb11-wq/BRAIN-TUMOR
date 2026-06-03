@@ -1,0 +1,266 @@
+/* =========================================
+   1. CSS VARIABLES (THEME DESIGN SYSTEM)
+========================================= */
+:root {
+    /* Color Palette */
+    --bg-color: #f0f4f8;          /* Light clinical gray/blue background */
+    --surface-color: #ffffff;     /* White card background */
+    --primary-color: #0ea5e9;     /* Tech Blue */
+    --primary-hover: #0284c7;     /* Darker Blue for hover */
+    --text-main: #0f172a;         /* Deep slate for readability */
+    --text-muted: #64748b;        /* Gray for secondary text */
+    --danger: #ef4444;            /* Red for Tumors/Errors */
+    --success: #10b981;           /* Green for No Tumor/Success */
+    --header-bg: #1e293b;         /* Dark sleek header */
+    
+    /* Shadows & Borders */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    --border-radius: 12px;
+}
+
+/* =========================================
+   2. GLOBAL STYLES & RESET
+========================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body { 
+    font-family: 'Inter', sans-serif; 
+    background-color: var(--bg-color); 
+    color: var(--text-main);
+    display: flex; 
+    flex-direction: column; 
+    min-height: 100vh; 
+    line-height: 1.6;
+}
+
+.content-area { 
+    flex: 1; 
+    padding: 3rem 1rem; 
+    display: flex; 
+    justify-content: center; 
+    align-items: flex-start; 
+}
+
+h1, h2, h3 { font-weight: 600; color: var(--text-main); margin-bottom: 1rem; }
+p { color: var(--text-muted); margin-bottom: 1rem; }
+
+/* =========================================
+   3. NAVIGATION & FOOTER
+========================================= */
+.site-header { 
+    background: var(--header-bg); 
+    color: white; 
+    padding: 1rem 3rem; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    box-shadow: var(--shadow-md);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.site-header .logo { 
+    font-size: 1.5rem; 
+    font-weight: 700; 
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Adds a little blue dot to the logo for a tech feel */
+.site-header .logo::before {
+    content: '';
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    background-color: var(--primary-color);
+    border-radius: 50%;
+}
+
+.nav-links a { 
+    color: #cbd5e1; 
+    text-decoration: none; 
+    margin-left: 20px; 
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover { color: white; }
+.welcome-text { margin-left: 20px; font-size: 0.9rem; color: var(--primary-color); font-weight: 600; }
+
+.site-footer { 
+    background: var(--header-bg); 
+    color: #94a3b8; 
+    text-align: center; 
+    padding: 1.5rem; 
+    font-size: 0.85rem;
+    margin-top: auto; 
+}
+
+/* =========================================
+   4. BUTTONS & INPUTS
+========================================= */
+.btn { 
+    background: var(--primary-color); 
+    color: white; 
+    padding: 12px 24px; 
+    border-radius: 8px; 
+    cursor: pointer; 
+    border: none; 
+    text-decoration: none; 
+    display: inline-block; 
+    font-size: 1rem; 
+    font-weight: 500;
+    transition: all 0.2s ease;
+    box-shadow: var(--shadow-sm);
+}
+
+.btn:hover { 
+    background: var(--primary-hover); 
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.btn-small { 
+    background: rgba(255, 255, 255, 0.1); 
+    padding: 6px 14px; 
+    border-radius: 6px; 
+    font-size: 0.85rem; 
+}
+.btn-small:hover { background: rgba(255, 255, 255, 0.2); }
+
+input[type="text"], input[type="password"] { 
+    width: 100%; 
+    padding: 12px 16px; 
+    margin: 10px 0 20px 0; 
+    border: 1px solid #cbd5e1; 
+    border-radius: 8px; 
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    background-color: #f8fafc;
+}
+
+input[type="text"]:focus, input[type="password"]:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.2);
+    background-color: white;
+}
+
+input[type="file"] {
+    background: #f8fafc;
+    padding: 15px;
+    border: 2px dashed #cbd5e1;
+    border-radius: 8px;
+    width: 100%;
+    cursor: pointer;
+}
+
+/* =========================================
+   5. CONTAINERS & CARDS (The "Workspace")
+========================================= */
+.container, .form-container, .dashboard-content, .result-container { 
+    background: var(--surface-color); 
+    padding: 2.5rem; 
+    border-radius: var(--border-radius); 
+    box-shadow: var(--shadow-lg); 
+    width: 100%; 
+    max-width: 650px; 
+    text-align: center; 
+    border: 1px solid #e2e8f0;
+}
+
+.result-container { max-width: 900px; }
+
+.project-image img { 
+    max-width: 100%; 
+    border-radius: var(--border-radius); 
+    margin: 20px 0; 
+    box-shadow: var(--shadow-md);
+}
+
+.dashboard-info { 
+    text-align: left; 
+    background: #f8fafc; 
+    padding: 20px; 
+    border-radius: 8px; 
+    border-left: 4px solid var(--primary-color);
+    margin-top: 20px;
+}
+
+.dashboard-info ul { padding-left: 20px; margin-top: 10px; }
+.dashboard-info li { margin-bottom: 8px; }
+
+/* =========================================
+   6. RESULTS PAGE STYLING
+========================================= */
+.result-card {
+    background: #f8fafc;
+    padding: 20px;
+    border-radius: var(--border-radius);
+    margin-bottom: 30px;
+    border: 1px solid #e2e8f0;
+}
+
+.result-card h2 { margin-bottom: 5px; font-size: 1.8rem; }
+.result-card p { font-size: 1.1rem; color: var(--text-main); margin-bottom: 0; }
+
+.highlight-danger { color: var(--danger); font-weight: 700; background: rgba(239, 68, 68, 0.1); padding: 4px 12px; border-radius: 20px; }
+.highlight-safe { color: var(--success); font-weight: 700; background: rgba(16, 185, 129, 0.1); padding: 4px 12px; border-radius: 20px; }
+
+.images-comparison { 
+    display: flex; 
+    justify-content: space-between; 
+    gap: 20px;
+    flex-wrap: wrap; 
+    margin-top: 20px; 
+}
+
+.image-box { 
+    flex: 1;
+    min-width: 300px;
+    background: white;
+    padding: 15px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid #e2e8f0;
+}
+
+.image-box h3 { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 15px; }
+.image-box img { 
+    width: 100%; 
+    border-radius: 8px; 
+    box-shadow: var(--shadow-sm); 
+}
+
+/* =========================================
+   7. ALERTS & FLASH MESSAGES
+========================================= */
+.flash { 
+    padding: 15px 20px; 
+    border-radius: 8px; 
+    margin-bottom: 20px; 
+    width: 100%; 
+    max-width: 650px; 
+    text-align: left; 
+    font-weight: 500;
+    box-shadow: var(--shadow-md);
+    animation: slideIn 0.3s ease-out forwards;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.flash.success { background: #d1fae5; color: #065f46; border-left: 4px solid var(--success); }
+.flash.error { background: #fee2e2; color: #991b1b; border-left: 4px solid var(--danger); }

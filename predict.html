@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <h2>Upload MRI Scan</h2>
+    
+    <form method="POST" action="{{ url_for('predict_page') }}" enctype="multipart/form-data" onsubmit="showLoading()">
+        
+        <div class="upload-section">
+            <input type="file" id="imageUpload" name="file" accept="image/*" required onchange="previewImage(event)">
+        </div>
+        
+        <div class="preview-container" style="margin-top: 20px; text-align: center;">
+            <img id="imagePreview" src="#" alt="Image Preview" style="display: none; max-width: 100%; border-radius: 10px; border: 2px solid #ddd; margin: 0 auto;">
+        </div>
+
+        <button type="submit" class="btn predict-btn" id="analyzeBtn" style="display: none; margin-top: 20px; width: 100%;">Analyze Scan</button>
+        
+        <div id="loading" style="display:none; margin-top: 15px; text-align: center;">
+            <div class="loader" style="border: 4px solid #f3f3f3; border-top: 4px solid #007bff; border-radius: 50%; width: 30px; height: 30px; animation: spin 1s linear infinite; margin: 0 auto;"></div>
+            <p style="color: #555; margin-top: 10px;">Analyzing MRI... Please wait.</p>
+        </div>
+    </form>
+</div>
+
+<style>
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+</style>
+
+<script>
+    // 1. Show the image when uploaded
+    function previewImage(event) {
+        var reader = new FileReader();
+        reader.onload = function(){
+            var output = document.getElementById('imagePreview');
+            output.src = reader.result;
+            output.style.display = 'block'; // Reveal the image
+            document.getElementById('analyzeBtn').style.display = 'block'; // Reveal the button
+        };
+        reader.readAsDataURL(event.target.files[0]);
+    }
+
+    // 2. Hide button and show loading spinner when form is submitted
+    function showLoading() {
+        document.getElementById('analyzeBtn').style.display = 'none';
+        document.getElementById('loading').style.display = 'block';
+    }
+</script>
+{% endblock %}

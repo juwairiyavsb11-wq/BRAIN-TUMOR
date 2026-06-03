@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="dashboard-content">
+    <h1>Advanced Brain Tumor Classification</h1>
+    <p>This deep learning system utilizes a hybrid CNN-BiLSTM architecture to classify MRI scans into four categories: Glioma, Meningioma, Pituitary, or No Tumor.</p>
+    
+    <div class="project-image">
+        
+        <img src="https://images.unsplash.com/photo-1559757175-5700dde675bc?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Brain MRI Concept">
+    </div>
+
+    <div class="dashboard-info">
+        <h3>How it Works:</h3>
+        <ul>
+            <li><strong>Classification:</strong> Identifies the type of tumor present.</li>
+            <li><strong>Segmentation:</strong> Employs U-Net++ to map the precise boundaries of detected tumors.</li>
+        </ul>
+        {% if 'username' not in session %}
+            <p><strong>Please <a href="{{ url_for('register') }}">Register</a> or <a href="{{ url_for('login') }}">Login</a> to use the prediction tool.</strong></p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

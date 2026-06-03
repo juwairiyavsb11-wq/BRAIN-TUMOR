@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="result-container">
+    <h1>Analysis Complete</h1>
+    
+    <div class="result-card">
+        <h2>Diagnosis: <span class="highlight-{{ 'danger' if result_class != 'No Tumor' else 'safe' }}">{{ result_class }}</span></h2>
+        <p>Model Confidence: <strong>{{ confidence }}%</strong></p>
+    </div>
+
+    <div class="images-comparison">
+        <div class="image-box">
+            <h3>Original MRI</h3>
+            <img src="data:image/jpeg;base64,{{ original_img }}" alt="Original Scan">
+        </div>
+
+        {% if segmented_img %}
+        <div class="image-box">
+            <h3>U-Net++ Segmentation</h3>
+            <img src="data:image/jpeg;base64,{{ segmented_img }}" alt="Tumor Segmentation">
+        </div>
+        {% endif %}
+    </div>
+
+    <a href="{{ url_for('predict_page') }}" class="btn" style="margin-top: 20px;">Analyze Another Image</a>
+</div>
+{% endblock %}
